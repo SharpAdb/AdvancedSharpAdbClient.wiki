@@ -4,6 +4,7 @@ AdvancedSharpAdbClient
 ├─.NET Standard
 │  ├─netstandard1.3
 │  │  ├─NETStandard.Library
+│  │  ├─System.Drawing.Primitives
 │  │  └─System.Xml.XPath.XmlDocument
 │  ├─netstandard2.0
 │  │  └─Microsoft.Bcl.HashCode
@@ -22,9 +23,11 @@ AdvancedSharpAdbClient
 │     └─Microsoft.Bcl.HashCode
 ├─.NET Framework Core
 │  ├─netcore5.0
+│  │  ├─System.Drawing.Primitives
 │  │  ├─System.Net.Sockets
 │  │  └─System.Xml.XPath.XmlDocument
 │  ├─uap10.0
+│  │  ├─System.Drawing.Primitives
 │  │  └─System.Xml.XPath.XmlDocument
 │  └─uap10.0.15138.0
 │     └─Microsoft.Bcl.HashCode
@@ -40,18 +43,14 @@ AdvancedSharpAdbClient
       ├─Microsoft.Windows.SDK.NET.Ref
       └─System.Drawing.Common
 ```
-# API Different
+# API Differents
 - There are no `**Async` methods on `.NET 2.0`
-- Methods return `IAsyncEnumerable<T>` only exist on `.NET Core App 3.0` or `.NET Standard 2.1` and greater
-- Methods relative to WinRT only exist on `UAP` and `-windows10.0.x`
+- Methods relative to WinRT only exist on `UAP`, `-windows10.0.17763.x` and greater
 - Methods relative to WinRT XAML only exist on `UAP`
-- Methods relative to `System.Drawing.Common` only exist on `.NET Framework` and `-windows10.0.x`
-- `DnsEndPoint` is `AdvancedSharpAdbClient.Polyfills.DnsEndPoint` below `.NET 4.0`
-- `HashCode` is `AdvancedSharpAdbClient.Polyfills.HashCode` below `.NET 4.6.1`, `.NET Core App 2.1`, `.NET Standard 2.0` and `UAP 10.0.15138.0`
-- `IReadOnlyCollection<T>` is `AdvancedSharpAdbClient.Polyfills.IReadOnlyCollection<T>` below `.NET 4.5`
-- `IReadOnlyList<T>` is `AdvancedSharpAdbClient.Polyfills.IReadOnlyList<T>` below `.NET 4.5`
-- `Point` is `AdvancedSharpAdbClient.Polyfills.Point` below `.NET Standard 2.0` and `UAP 10.0.15138.0`
-- `Rectangle` is `AdvancedSharpAdbClient.Polyfills.Rectangle` below `.NET Standard 2.0` and `UAP 10.0.15138.0`
+- Methods relative to `System.Drawing.Common` only exist on `.NET Framework`, `-windows10.0.17763.x` and greater
+- Methods relative to `Span<T>`, `Memory<T>` and `IAsyncEnumerable<T>` only exist on `.NET Core App 3.0`, `.NET Standard 2.1` and greater
+- Methods relative to `UnixFileMode` only exist on `.NET Core App 7.0` and greater
+- Methods relative to `IProgress<T>` not exist below `.NET Framework 4.0`
 # Target Choosing
 ## Projects Using Nuget
 Just choose by nuget.
@@ -73,3 +72,11 @@ PM> Install-Package AdvancedSharpAdbClient
   - Choose `net8.0` with copy `AdvancedSharpAdbClient.dll`
 - Otherwise
   - If you are working on other platform or want to use full feature, just create a C# project with the same platform. Install the nuget and build it. Then you will find out which dll should copy in `bin\$(Platform)\$(Configuration)\$(TargetFramework)\`
+# Extensions
+| Extension | Description | Author(s) |
+| --- | --- | --- |
+| [FrameBuffer Skia Extensions](https://gist.github.com/wherewhere/5693076e86c3f96a26a6b4bfab922bd3 "FrameBufferSkiaExtensions.cs") | The extension for FrameBuffer to get SKBitmap | [@wherewhere](https://github.com/wherewhere "where where") |
+| [FrameBuffer Drawing Extensions](https://gist.github.com/wherewhere/bcbab80a9460aad8fd14655c15c76cba "FrameBufferDrawingExtensions.cs") | The extension for FrameBuffer to get Bitmap | [@wherewhere](https://github.com/wherewhere "where where") |
+| [FrameBuffer WinRT Extensions](https://gist.github.com/wherewhere/4b1bcc1f5c685a3c51c32c64f762a3fd "FrameBufferWinRTExtensions.cs") | The extension for FrameBuffer to get WriteableBitmap | [@wherewhere](https://github.com/wherewhere "where where") |
+| [FrameBuffer OpenCV Extensions](https://gist.github.com/wherewhere/2a09f49e7f486611d012a5fc3ccf3847 "FrameBufferOpenCVExtensions.cs") | The extension for FrameBuffer to get Mat | [@wherewhere](https://github.com/wherewhere "where where") |
+| [SyncService Folder Extensions](https://gist.github.com/wherewhere/53c49073c5da2c17536f99410899359d "SyncServiceFolderExtensions.cs") | The extension for SyncService to manage folder | [@wherewhere](https://github.com/wherewhere "where where") |
